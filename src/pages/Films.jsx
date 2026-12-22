@@ -1,10 +1,18 @@
-function Films() {
+import { useState } from "react";
+import FilmList from "../components/FilmList";
+
+function Films({ films }) {
+  const [recherche, setRecherche] = useState("");
+
+  const filmsTrouves = films.filter((film) =>
+    film.titre.toLowerCase().includes(recherche.toLowerCase())
+  );
 
   return (
     <div>
       <div className="d-flex flex-wrap justify-content-between align-items-center mb-3">
         <h2 className="mb-2">Liste des films</h2>
-        <span className="text-secondary">1000 film(s)</span>
+        <span className="text-secondary">{filmsTrouves.length} film(s)</span>
       </div>
 
       <div className="input-group mb-4">
@@ -13,16 +21,23 @@ function Films() {
           type="search"
           className="form-control"
           placeholder="Rechercher un film par son titre..."
-
+          value={recherche}
+          onChange={(e) => setRecherche(e.target.value)}
         />
-
-        <button className="btn btn-outline-secondary">
-          Effacer
-        </button>
+        {recherche !== "" && (
+          <button
+            type="button"
+            className="btn btn-outline-secondary"
+            onClick={() => setRecherche("")}
+          >
+            Effacer
+          </button>
+        )}
       </div>
 
-
+      <FilmList films={filmsTrouves} />
     </div>
   );
 }
+
 export default Films;
